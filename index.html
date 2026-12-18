@@ -137,9 +137,35 @@
 <div class="links">
 <a class="go" href="https://www.linkedin.com/in/satish-varma-uddaraju/" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://github.com/satishvarmavvu" target="_blank" rel="noopener">GitHub</a>
-<a href="mailto:satishvarmavvu@gmail.com">Email</a>
+<button type="button" class="reveal" aria-expanded="false" aria-controls="email">Email</button>
+</div>
+<div class="email" id="email" hidden>
+<p class="p">&gt;&gt;&gt; satish.email</p>
+<div class="email-row">
+<code class="addr"></code>
+<button type="button" class="copy">Copy</button>
+</div>
 </div>
 </section>
+<script>
+(function () {
+  var user = 'satishvarmavvu', host = 'gmail.com';
+  var box = document.getElementById('email'), btn = document.querySelector('.reveal');
+  var copy = box.querySelector('.copy'), addr = box.querySelector('.addr');
+  btn.addEventListener('click', function () {
+    var a = user + '@' + host;
+    addr.textContent = "'" + a + "'";
+    box.hidden = !box.hidden;
+    btn.setAttribute('aria-expanded', String(!box.hidden));
+    btn.classList.toggle('on', !box.hidden);
+  });
+  copy.addEventListener('click', function () {
+    var a = user + '@' + host;
+    var done = function () { copy.textContent = 'Copied'; copy.classList.add('done'); setTimeout(function () { copy.textContent = 'Copy'; copy.classList.remove('done'); }, 1800); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(a).then(done, function () {}); }
+  });
+})();
+</script>
 
 </main>
 
