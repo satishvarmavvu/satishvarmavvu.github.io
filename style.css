@@ -224,3 +224,42 @@ html.nb .cell.done.fresh > :not(.in):not(.stub) { animation: reveal .5s ease bot
 
 /* keep the page still while cells clear and run (browser scroll anchoring would follow them) */
 html.nb, html.nb body, html.nb main, html.nb .cell { overflow-anchor: none; }
+
+/* the kernel button: one control that clears, then runs */
+.kernel { position: relative; margin-top: 22px; display: inline-flex; align-items: center; gap: 14px; padding: 10px 20px 10px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--cell); color: var(--ink); text-align: left; cursor: pointer; font: inherit; box-shadow: 0 1px 0 var(--line-soft), 0 8px 24px -16px rgba(19,121,91,.45); transition: transform .15s ease, border-color .15s, box-shadow .2s; }
+.kernel:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 1px 0 var(--line-soft), 0 14px 30px -16px rgba(19,121,91,.6); }
+.kernel:active { transform: translateY(0) scale(.98); }
+.kernel:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 3px; }
+.kbtn { position: relative; width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); transition: background .2s, color .2s, transform .3s ease; }
+.kernel:hover .kbtn { transform: rotate(-18deg); }
+.kernel[data-mode="run"] .kbtn { background: var(--accent); color: #fff; }
+.kernel[data-mode="run"]:hover .kbtn { transform: scale(1.08); }
+.kernel[data-mode="running"] { cursor: progress; }
+.kbtn .ring { position: absolute; inset: -4px; width: 60px; height: 60px; transform: rotate(-90deg); }
+.kbtn .ring circle { fill: none; stroke-width: 3; }
+.kbtn .ring .track { stroke: transparent; }
+.kbtn .ring .fill { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease; }
+.kernel[data-mode="clear"] .kbtn .ring .fill { stroke: transparent; }
+.kernel[data-mode="running"] .kbtn .ring .track { stroke: var(--line-soft); }
+.kbtn .ico { width: 20px; height: 20px; position: relative; }
+.kbtn .ico .i-clear { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.kbtn .ico .i-run { fill: currentColor; display: none; }
+.kernel[data-mode="run"] .ico .i-run, .kernel[data-mode="running"] .ico .i-run { display: block; }
+.kernel[data-mode="run"] .ico .i-clear, .kernel[data-mode="running"] .ico .i-clear { display: none; }
+.kernel[data-mode="run"] .kbtn::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent); animation: halo 1.6s ease-out infinite; }
+@keyframes halo { from { opacity: .7; transform: scale(.9); } to { opacity: 0; transform: scale(1.35); } }
+.ktext { display: grid; gap: 2px; }
+.kcall { font: 600 16px var(--mono); color: var(--ink); }
+.kcall::before { content: ">>> "; color: var(--muted); font-weight: 400; }
+.kstat { display: inline-flex; align-items: center; gap: 8px; font: 13px var(--mono); color: var(--muted); }
+.lamp { width: 8px; height: 8px; border-radius: 50%; background: #2E9E6A; box-shadow: 0 0 0 3px rgba(46,158,106,.15); }
+.kernel[data-mode="run"] .lamp { background: #D79A1E; box-shadow: 0 0 0 3px rgba(215,154,30,.18); }
+.kernel[data-mode="running"] .lamp { background: var(--kw); box-shadow: 0 0 0 3px rgba(116,66,200,.18); animation: blink .6s steps(2) infinite; }
+.khint { margin-top: 10px; font: 13px var(--mono); color: var(--muted); }
+.khint kbd { font: 600 12px var(--mono); padding: 2px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--cell); color: var(--ink); }
+html:not(.nb) .kernel, html:not(.nb) .khint { display: none; }
+.burst { position: absolute; left: 36px; top: 50%; width: 0; height: 0; pointer-events: none; }
+.burst i { position: absolute; width: 7px; height: 7px; border-radius: 2px; opacity: 0; }
+.kernel.popped .burst i { animation: pop .8s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes pop { 0% { opacity: 1; transform: translate(0,0) scale(.6); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(160deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .kernel, .kbtn { transition: none; } .kernel[data-mode="run"] .kbtn::after { animation: none; } .kernel:hover .kbtn { transform: none; } }

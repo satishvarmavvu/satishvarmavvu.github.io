@@ -34,7 +34,12 @@
 <p class="md"># Markdown</p>
 <h1>Hi, I'm Satish. I build the data platforms that production AI runs on.</h1>
 <p>A model is only as good as the data it learns from. I've spent 15+ years making that data clean, fast and trustworthy, and this notebook is the story so far.</p>
-<button type="button" class="runall nbtoggle" aria-live="polite"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5V5h-2.5"/></svg><span>Clear outputs</span></button>
+<button type="button" class="kernel nbtoggle" data-mode="clear">
+<span class="kbtn" aria-hidden="true"><svg class="ring" viewBox="0 0 64 64"><circle class="track" cx="32" cy="32" r="29"/><circle class="fill" cx="32" cy="32" r="29" pathLength="100"/></svg><svg class="ico" viewBox="0 0 16 16"><path class="i-clear" d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5V5h-2.5"/><path class="i-run" d="M5 3v10l8-5z"/></svg></span>
+<span class="ktext"><code class="kcall">satish.clear_outputs()</code><span class="kstat"><i class="lamp"></i><span class="kmsg">kernel idle · every cell has run</span></span></span>
+<span class="burst" aria-hidden="true"></span>
+</button>
+<p class="khint">Tip: <kbd>Shift</kbd> + <kbd>Enter</kbd> works too.</p>
 </section>
 
 <section class="cell" aria-labelledby="c1">
@@ -201,29 +206,54 @@
     cells.forEach(function (c) { c.classList.remove('done', 'running', 'fresh'); c.querySelector('.in .n').textContent = 'In [ ]:'; c.querySelector('.stub .msg').textContent = 'Cleared. Press Run all to run the notebook.'; });
   }
   var tog = document.querySelector('.nbtoggle');
-  var ICON_CLEAR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5V5h-2.5"/></svg>';
-  var ICON_RUN = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
-  function setTog(mode) {
+  var call = tog && tog.querySelector('.kcall'), msg = tog && tog.querySelector('.kmsg'), fill = tog && tog.querySelector('.ring .fill'), burst = tog && tog.querySelector('.burst');
+  function setTog(mode, text) {
     if (!tog) return;
-    tog.dataset.mode = mode; tog.disabled = mode === 'running';
-    tog.classList.toggle('ghost', mode === 'clear');
-    tog.innerHTML = (mode === 'clear' ? ICON_CLEAR + '<span>Clear outputs</span>' : mode === 'run' ? ICON_RUN + '<span>Run all</span>' : ICON_RUN + '<span>Running…</span>');
+    tog.dataset.mode = mode;
+    tog.setAttribute('aria-label', mode === 'clear' ? 'Clear outputs' : mode === 'run' ? 'Run all cells' : 'Running');
+    call.textContent = mode === 'clear' ? 'satish.clear_outputs()' : mode === 'run' ? 'satish.run_all()' : 'satish.run_all()';
+    msg.textContent = text;
+  }
+  function progress(f) { if (fill) fill.style.strokeDashoffset = String(100 - Math.round(f * 100)); }
+  function pop() {
+    if (!burst || calm) return;
+    burst.innerHTML = '';
+    var colors = ['#13795B', '#7442C8', '#A3460B', '#1D6FC0', '#BE2D6A', '#946B00'];
+    for (var k = 0; k < 14; k++) {
+      var d = document.createElement('i'), ang = (k / 14) * Math.PI * 2, dist = 34 + (k % 3) * 10;
+      d.style.setProperty('--x', Math.round(Math.cos(ang) * dist) + 'px');
+      d.style.setProperty('--y', Math.round(Math.sin(ang) * dist) + 'px');
+      d.style.background = colors[k % colors.length];
+      burst.appendChild(d);
+    }
+    tog.classList.remove('popped'); void tog.offsetWidth; tog.classList.add('popped');
   }
   if (tog) {
-    setTog('clear');
+    setTog('clear', 'kernel idle · every cell has run'); progress(1);
     tog.addEventListener('click', function () {
-      if (tog.dataset.mode === 'clear') { clearAll(); setTog('run'); }
+      if (tog.dataset.mode === 'clear') { clearAll(); progress(0); setTog('run', 'outputs cleared · ready when you are'); }
       else if (tog.dataset.mode === 'run') { runAll(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || !e.shiftKey) return;
+      var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      e.preventDefault(); if (tog.dataset.mode !== 'running') tog.click();
     });
   }
   function runAll() {
-    clearAll(); setTog('running');
-    var id = job, i = 0;
+    clearAll(); progress(0);
+    var id = job, i = 0, t0 = Date.now();
+    setTog('running', 'running cell 1 of ' + cells.length + '…');
     (function next() {
       if (id !== job) return;
-      if (i >= cells.length) { setTog('clear'); return; }
+      if (i >= cells.length) {
+        var secs = ((Date.now() - t0) / 1000).toFixed(1);
+        setTog('clear', '✓ ' + cells.length + ' cells ran in ' + secs + 's');
+        pop(); return;
+      }
       var c = cells[i++];
-      runCell(c, function () { setTimeout(next, calm ? 0 : 300); });
+      setTog('running', 'running cell ' + i + ' of ' + cells.length + '…');
+      runCell(c, function () { progress(i / cells.length); setTimeout(next, calm ? 0 : 300); });
     })();
   }
   document.querySelectorAll('.bar nav a[href^="#"]').forEach(function (a) {
