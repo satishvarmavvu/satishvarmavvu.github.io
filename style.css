@@ -158,14 +158,9 @@ footer { text-align: center; font: 13px var(--mono); color: var(--muted); paddin
 .stamps li { min-width: 86px; justify-items: center; padding: 10px 12px 9px; }
 .stamps svg { width: 42px; height: 42px; margin-bottom: 4px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-.contact .email[hidden] { display: none; }
-.contact .email { flex-basis: 100%; border-top: 1px solid #36423C; padding-top: 18px; }
-.contact .email .p { margin-bottom: 10px; }
-.contact .email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.contact .addr { font: 600 18px var(--mono); color: #F2B48A; background: #26302B; border: 1px solid #36423C; border-radius: 10px; padding: 11px 16px; user-select: all; overflow-wrap: anywhere; }
-.contact .copy { font: 600 15px var(--sans); padding: 12px 18px; border-radius: 10px; border: 1px solid #8FD9BE; background: transparent; color: #8FD9BE; cursor: pointer; }
-.contact .copy:hover, .contact .copy.done { background: #8FD9BE; color: #0E2A20; }
-.contact a.mail { padding: 0; border: 0; font-size: 14px; color: #B9C4BE; text-decoration: underline; text-underline-offset: 3px; }
-.contact a.mail:hover { color: #8FD9BE; }
-.contact .reveal { font: 16px var(--sans); padding: 13px 20px; border-radius: 10px; border: 1px solid #4E5A54; background: transparent; color: var(--bg); cursor: pointer; }
-.contact .reveal:hover, .contact .reveal.on { border-color: #8FD9BE; }
+/* contact buttons: all three look alike; mint fill on hover */
+.contact .links a, .contact .reveal { font: 500 16px/1.6 var(--sans); padding: 13px 20px; border-radius: 10px; border: 1px solid #4E5A54; background: transparent; color: var(--bg); text-decoration: none; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.contact .links a:hover, .contact .links a:focus-visible, .contact .reveal:hover, .contact .reveal:focus-visible, .contact .reveal.on { background: #8FD9BE; border-color: #8FD9BE; color: #0E2A20; outline: none; }
+.contact .reveal { display: inline-flex; align-items: center; gap: 10px; }
+.contact .reveal.on span { font: 600 15px var(--mono); }
+.contact .reveal .ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

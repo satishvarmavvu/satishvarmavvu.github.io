@@ -135,35 +135,41 @@
 <section class="contact" id="contact">
 <div><p class="p">In [6]: satish.contact()</p><h2>Let's talk data and AI.</h2></div>
 <div class="links">
-<a class="go" href="https://www.linkedin.com/in/satish-varma-uddaraju/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://www.linkedin.com/in/satish-varma-uddaraju/" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://github.com/satishvarmavvu" target="_blank" rel="noopener">GitHub</a>
-<button type="button" class="reveal" aria-expanded="false" aria-controls="email">Email</button>
-</div>
-<div class="email" id="email" hidden>
-<p class="p">&gt;&gt;&gt; satish.email</p>
-<div class="email-row">
-<code class="addr"></code>
-<button type="button" class="copy">Copy</button>
-</div>
+<button type="button" class="reveal" aria-live="polite">Email</button>
 </div>
 </section>
 <script>
 (function () {
   var user = 'satishvarmavvu', host = 'gmail.com';
-  var box = document.getElementById('email'), btn = document.querySelector('.reveal');
-  var copy = box.querySelector('.copy'), addr = box.querySelector('.addr');
+  var btn = document.querySelector('.reveal');
+  var icon = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5"/></svg>';
+  var shown = false, copied = false, timer;
+  function showAddress() {
+    btn.innerHTML = '<span>' + user + '@' + host + '</span>' + icon;
+    btn.setAttribute('title', 'Click to copy');
+  }
   btn.addEventListener('click', function () {
-    var a = user + '@' + host;
-    addr.textContent = "'" + a + "'";
-    box.hidden = !box.hidden;
-    btn.setAttribute('aria-expanded', String(!box.hidden));
-    btn.classList.toggle('on', !box.hidden);
+    if (!shown) { shown = true; btn.classList.add('on'); showAddress(); return; }
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(user + '@' + host).then(function () {
+      copied = true;
+      btn.innerHTML = '<span>Copied to clipboard</span>';
+      clearTimeout(timer);
+      timer = setTimeout(showAddress, 1600);
+    }, function () {});
   });
-  copy.addEventListener('click', function () {
-    var a = user + '@' + host;
-    var done = function () { copy.textContent = 'Copied'; copy.classList.add('done'); setTimeout(function () { copy.textContent = 'Copy'; copy.classList.remove('done'); }, 1800); };
-    if (navigator.clipboard) { navigator.clipboard.writeText(a).then(done, function () {}); }
-  });
+  function reset() {
+    if (!copied) return;
+    clearTimeout(timer);
+    shown = false; copied = false;
+    btn.classList.remove('on');
+    btn.removeAttribute('title');
+    btn.textContent = 'Email';
+  }
+  btn.addEventListener('mouseleave', reset);
+  btn.addEventListener('blur', reset);
 })();
 </script>
 
