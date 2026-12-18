@@ -221,3 +221,6 @@ html.nb .cell.done.fresh > :not(.in):not(.stub) { animation: reveal .5s ease bot
 .runall.ghost svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .runall:disabled { cursor: progress; opacity: .8; }
 .intro .nbtoggle { margin-top: 18px; }
+
+/* keep the page still while cells clear and run (browser scroll anchoring would follow them) */
+html.nb, html.nb body, html.nb main, html.nb .cell { overflow-anchor: none; }
