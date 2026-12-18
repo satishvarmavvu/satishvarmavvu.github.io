@@ -175,3 +175,35 @@ footer { text-align: center; font: 13px var(--mono); color: var(--muted); paddin
 .route.landmarks .lm.on .tip { opacity: 1; }
 .route.landmarks .lm.on .yr { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .route.landmarks .pin, .route.landmarks .tip { transition: none; } }
+
+/* Run all + cell run state (only when the script is running: html.nb) */
+.runall { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--mono); padding: 11px 18px 11px 14px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; transition: background .15s, transform .1s; }
+.runall:hover { background: var(--accent-dark); }
+.runall:active { transform: translateY(1px); }
+.runall svg { width: 14px; height: 14px; fill: currentColor; }
+.runall.small { margin: 0 0 0 6px; padding: 8px 12px 8px 10px; font-size: 13px; gap: 8px; }
+html:not(.nb) .runall { display: none; }
+.runcell { flex: none; width: 28px; height: 28px; margin: -4px 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--cell); color: var(--accent); cursor: pointer; transition: background .15s, color .15s; }
+.runcell:hover, .runcell:focus-visible { background: var(--accent); color: #fff; border-color: var(--accent); outline: none; }
+.runcell svg { width: 12px; height: 12px; fill: currentColor; margin-left: 2px; }
+.stub { display: none; align-items: center; gap: 14px; padding: 18px 22px; font: 14px var(--mono); color: var(--muted); }
+.stub .o { color: var(--str); }
+.stub .prog { display: none; flex: 1; max-width: 220px; height: 4px; border-radius: 4px; background: var(--line-soft); overflow: hidden; }
+.stub .prog i { display: block; height: 100%; width: 40%; background: var(--accent); border-radius: 4px; animation: busy 0.9s ease-in-out infinite; }
+@keyframes busy { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+html.nb .cell:not(.done) > :not(.in):not(.stub) { display: none; }
+html.nb .cell:not(.done) > .stub { display: flex; }
+html.nb .cell.running > .stub .prog { display: block; }
+html.nb .cell.running { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+html.nb .cell.running .in .n { animation: blink .6s steps(2) infinite; }
+html.nb .cell.done > :not(.in):not(.stub) { animation: reveal .5s ease both; }
+html.nb .cell.done .runcell { color: var(--muted); }
+@keyframes blink { 50% { opacity: .3; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.cell { transition: border-color .25s, box-shadow .25s; }
+@media (prefers-reduced-motion: reduce) { html.nb .cell.done > *, html.nb .cell.running .in .n, .stub .prog i { animation: none; } .cell { transition: none; } }
+
+/* education (same table look as career, no expand) */
+.edu-head, .jobs.edu .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px 22px; align-items: center; }
+.jobs.edu .row { min-height: 56px; }
+@media (max-width: 720px) { .edu-head { display: none; } .jobs.edu .row { grid-template-columns: 1fr; gap: 2px; } }

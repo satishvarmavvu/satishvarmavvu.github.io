@@ -20,9 +20,11 @@
 <a class="file" href="#top">satish_varma.ipynb</a>
 <nav aria-label="Sections">
 <a href="#career">career</a>
+<a href="#education">education</a>
 <a href="#skills">skills</a>
 <a href="#hobbies">hobbies</a>
 <a href="#contact">contact</a>
+<button type="button" class="runall small" aria-label="Run all cells"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span>Run all</span></button>
 </nav>
 </div>
 </header>
@@ -32,7 +34,8 @@
 <section class="intro">
 <p class="md"># Markdown</p>
 <h1>Hi, I'm Satish. I build the data platforms that production AI runs on.</h1>
-<p>This site is a notebook: run through it top to bottom to see my work, what I do for fun, and what I'm curious about.</p>
+<p>This site is a notebook, and nothing has run yet. Press Run all, or the ▶ on any cell, to see my work, what I do for fun, and what I'm curious about.</p>
+<button type="button" class="runall" aria-label="Run all cells"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span>Run all</span></button>
 </section>
 
 <section class="cell" aria-labelledby="c1">
@@ -66,8 +69,17 @@
 <p class="foot">4 rows · open the first row for more</p>
 </section>
 
-<section class="cell" id="skills" aria-labelledby="c4">
-<div class="in" id="c4"><span class="n">In [3]:</span><code><span class="kw">skills</span>.groupby(<span class="str">'area'</span>).agg(list)</code></div>
+<section class="cell" id="education" aria-labelledby="c3">
+<div class="in" id="c3"><span class="n">In [3]:</span><code><span class="kw">SELECT</span> degree, school <span class="kw">FROM</span> education;</code></div>
+<div class="head edu-head" aria-hidden="true"><span>degree</span><span>school</span></div>
+<ul class="jobs edu">
+<li><div class="row"><span class="co">Master's, Computer Engineering</span><span>Wright State University, Dayton, Ohio</span></div></li>
+<li><div class="row"><span class="co">Bachelor's, Computer Science</span><span>JNTU, India</span></div></li>
+</ul>
+</section>
+
+<section class="cell" id="skills" aria-labelledby="c5">
+<div class="in" id="c5"><span class="n">In [4]:</span><code><span class="kw">skills</span>.groupby(<span class="str">'area'</span>).agg(list)</code></div>
 <table class="skills">
 <thead><tr><th scope="col">area</th><th scope="col">skills</th></tr></thead>
 <tbody>
@@ -78,8 +90,8 @@
 </table>
 </section>
 
-<section class="cell" id="hobbies" aria-labelledby="c5">
-<div class="in" id="c5"><span class="n">In [4]:</span><code><span class="kw">satish</span>.hobbies.show()</code></div>
+<section class="cell" id="hobbies" aria-labelledby="c6">
+<div class="in" id="c6"><span class="n">In [5]:</span><code><span class="kw">satish</span>.hobbies.show()</code></div>
 <div class="out hobbies">
 <article class="hobby travel">
 <p class="tag mono">travel.log().plot(kind=<span class="str">"map"</span>)</p>
@@ -108,13 +120,13 @@
 </div>
 </section>
 
-<section class="cell" id="interests" aria-labelledby="c6">
-<div class="in" id="c6"><span class="n">In [5]:</span><code><span class="kw">print</span>(satish.interests)</code></div>
+<section class="cell" id="interests" aria-labelledby="c7">
+<div class="in" id="c7"><span class="n">In [6]:</span><code><span class="kw">print</span>(satish.interests)</code></div>
 <p class="out list">[<span class="str">'LLM fine-tuning'</span>, <span class="str">'RAG'</span>, <span class="str">'streaming'</span>, <span class="str">'lakehouse design'</span>, <span class="str">'mentoring'</span>]</p>
 </section>
 
 <section class="contact" id="contact">
-<div><p class="p">In [6]: satish.contact()</p><h2>Let's talk data and AI.</h2></div>
+<div><p class="p">In [7]: satish.contact()</p><h2>Let's talk data and AI.</h2></div>
 <div class="links">
 <a href="https://www.linkedin.com/in/satish-varma-uddaraju/" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://github.com/satishvarmavvu" target="_blank" rel="noopener">GitHub</a>
@@ -158,5 +170,55 @@
 
 <footer>© 2026 Satish Varma · built as a notebook</footer>
 
+<script data-run>
+(function () {
+  var cells = Array.prototype.slice.call(document.querySelectorAll('main .cell'));
+  if (!cells.length) return;
+  document.documentElement.classList.add('nb');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var count = 0, job = 0;
+  var play = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+  cells.forEach(function (c) {
+    var head = c.querySelector('.in'), n = head.querySelector('.n');
+    n.textContent = 'In [ ]:';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'runcell'; b.setAttribute('aria-label', 'Run this cell'); b.innerHTML = play;
+    head.insertBefore(b, head.firstChild);
+    var stub = document.createElement('div');
+    stub.className = 'stub';
+    stub.innerHTML = '<span class="o">Out[ ]:</span><span class="msg">Not run yet. Press ▶ to see the output.</span><span class="prog"><i></i></span>';
+    head.insertAdjacentElement('afterend', stub);
+    b.addEventListener('click', function () { job++; runCell(c); });
+  });
+  function runCell(c, done) {
+    if (c.classList.contains('running')) return;
+    var n = c.querySelector('.in .n');
+    c.classList.remove('done'); c.classList.add('running'); n.textContent = 'In [*]:';
+    c.querySelector('.stub .msg').textContent = 'Running…';
+    setTimeout(function () {
+      count++; n.textContent = 'In [' + count + ']:';
+      c.classList.remove('running'); c.classList.add('done');
+      if (done) done();
+    }, calm ? 80 : 900);
+  }
+  function runAll() {
+    var id = ++job, i = 0; count = 0;
+    cells.forEach(function (c) { c.classList.remove('done', 'running'); c.querySelector('.in .n').textContent = 'In [ ]:'; c.querySelector('.stub .msg').textContent = 'Not run yet. Press ▶ to see the output.'; });
+    (function next() {
+      if (id !== job || i >= cells.length) return;
+      var c = cells[i++];
+      c.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      runCell(c, function () { setTimeout(next, calm ? 0 : 300); });
+    })();
+  }
+  document.querySelectorAll('.runall').forEach(function (b) { b.addEventListener('click', runAll); });
+  document.querySelectorAll('.bar nav a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t && t.classList.contains('cell') && !t.classList.contains('done')) runCell(t);
+    });
+  });
+})();
+</script>
 </body>
 </html>
