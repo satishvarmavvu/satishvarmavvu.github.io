@@ -231,7 +231,7 @@ html.nb, html.nb body, html.nb main, html.nb .cell { overflow-anchor: none; }
 .kernel:active { transform: translateY(0) scale(.98); }
 .kernel:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 3px; }
 .kbtn { position: relative; width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); transition: background .2s, color .2s, transform .3s ease; }
-.kernel:hover .kbtn { transform: rotate(-18deg); }
+.kernel[data-mode="clear"]:hover .kbtn { transform: rotate(-30deg); }
 .kernel[data-mode="run"] .kbtn { background: var(--accent); color: #fff; }
 .kernel[data-mode="run"]:hover .kbtn { transform: scale(1.08); }
 .kernel[data-mode="running"] { cursor: progress; }
@@ -248,7 +248,7 @@ html.nb, html.nb body, html.nb main, html.nb .cell { overflow-anchor: none; }
 .kernel[data-mode="run"] .ico .i-clear, .kernel[data-mode="running"] .ico .i-clear { display: none; }
 .kernel[data-mode="run"] .kbtn::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent); animation: halo 1.6s ease-out infinite; }
 @keyframes halo { from { opacity: .7; transform: scale(.9); } to { opacity: 0; transform: scale(1.35); } }
-.ktext { display: grid; gap: 2px; }
+.ktext { display: grid; gap: 2px; min-width: 350px; }
 .kcall { font: 600 16px var(--mono); color: var(--ink); }
 .kcall::before { content: ">>> "; color: var(--muted); font-weight: 400; }
 .kstat { display: inline-flex; align-items: center; gap: 8px; font: 13px var(--mono); color: var(--muted); }
@@ -263,3 +263,4 @@ html:not(.nb) .kernel, html:not(.nb) .khint { display: none; }
 .kernel.popped .burst i { animation: pop .8s cubic-bezier(.2,.7,.3,1) both; }
 @keyframes pop { 0% { opacity: 1; transform: translate(0,0) scale(.6); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(160deg) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .kernel, .kbtn { transition: none; } .kernel[data-mode="run"] .kbtn::after { animation: none; } .kernel:hover .kbtn { transform: none; } }
+@media (max-width: 520px) { .ktext { min-width: 0; } }
