@@ -207,3 +207,17 @@ html.nb .cell.done .runcell { color: var(--muted); }
 .edu-head, .jobs.edu .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px 22px; align-items: center; }
 .jobs.edu .row { min-height: 56px; }
 @media (max-width: 720px) { .edu-head { display: none; } .jobs.edu .row { grid-template-columns: 1fr; gap: 2px; } }
+
+.nb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.nb-actions .runall { margin-top: 0; }
+.clearall { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--mono); padding: 11px 16px 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--cell); color: var(--ink); cursor: pointer; transition: border-color .15s, color .15s; }
+.clearall:hover { border-color: var(--accent); color: var(--accent); }
+.clearall svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html:not(.nb) .clearall { display: none; }
+html.nb .cell.done > :not(.in):not(.stub) { animation: none; }
+html.nb .cell.done.fresh > :not(.in):not(.stub) { animation: reveal .5s ease both; }
+.runall.ghost { background: var(--cell); color: var(--ink); border-color: var(--line); }
+.runall.ghost:hover { background: var(--cell); color: var(--accent); border-color: var(--accent); }
+.runall.ghost svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.runall:disabled { cursor: progress; opacity: .8; }
+.intro .nbtoggle { margin-top: 18px; }
