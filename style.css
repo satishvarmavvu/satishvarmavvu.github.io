@@ -136,7 +136,9 @@ footer { text-align: center; font: 13px var(--mono); color: var(--muted); paddin
 .route { display: block; width: 100%; height: auto; padding: 12px 12px 0; }
 .leg { animation: fly 2.6s ease-out both; stroke-dashoffset: 0; }
 @keyframes fly { from { stroke-dashoffset: 420; opacity: .2; } to { stroke-dashoffset: 0; opacity: 1; } }
-.stamps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.stamps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; counter-reset: stop; }
+.stamps li { counter-increment: stop; position: relative; }
+.stamps li::before { content: counter(stop); position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--cell); border: 2px solid currentColor; font: 700 11px/16px var(--mono); text-align: center; }
 .stamps li { display: grid; gap: 2px; text-align: center; padding: 10px 14px; border: 2px dashed currentColor; border-radius: 10px; font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .stamps small { font-weight: 400; font-size: 12px; }
 .stamps li:nth-child(3n+1) { color: var(--accent); transform: rotate(-4deg); }
@@ -151,3 +153,7 @@ footer { text-align: center; font: 13px var(--mono); color: var(--muted); paddin
 .ledger dd { margin: 0 0 0 auto; text-align: right; color: var(--ink); }
 .ledger div { border-bottom: 1px dotted var(--line); padding-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) { .leg { animation: none; } }
+.route .stops text { font: 600 10px var(--sans); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--cell); stroke-width: 3px; stroke-linejoin: round; }
+.worldmap .pin text { font: 700 17px var(--mono); text-anchor: middle; }
+.stamps li { min-width: 86px; justify-items: center; padding: 10px 12px 9px; }
+.stamps svg { width: 42px; height: 42px; margin-bottom: 4px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
