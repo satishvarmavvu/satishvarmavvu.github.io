@@ -223,7 +223,6 @@
       if (id !== job) return;
       if (i >= cells.length) { setTog('clear'); return; }
       var c = cells[i++];
-      c.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
       runCell(c, function () { setTimeout(next, calm ? 0 : 300); });
     })();
   }
