@@ -164,3 +164,14 @@ footer { text-align: center; font: 13px var(--mono); color: var(--muted); paddin
 .contact .reveal { display: inline-flex; align-items: center; gap: 10px; }
 .contact .reveal.on span { font: 600 15px var(--mono); }
 .contact .reveal .ico { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.route.landmarks { padding: 10px 12px 0; }
+.route.landmarks .lm { cursor: default; }
+.route.landmarks .lm { cursor: pointer; outline: none; }
+.route.landmarks .pin { transform-box: fill-box; transform-origin: center; transition: transform .18s ease; }
+.route.landmarks .tip { opacity: 0; transition: opacity .15s ease; pointer-events: none; }
+.route.landmarks .yr { transition: opacity .15s ease; }
+.route.landmarks .lm.on .pin { transform: scale(1.5); }
+.route.landmarks .lm.on .tip { opacity: 1; }
+.route.landmarks .lm.on .yr { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .route.landmarks .pin, .route.landmarks .tip { transition: none; } }
