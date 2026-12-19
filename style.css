@@ -267,3 +267,6 @@ html:not(.nb) .kernel, html:not(.nb) .khint { display: none; }
 
 body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 .etype { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--accent-soft); color: var(--accent-dark); font: 600 11px var(--mono); font-style: normal; letter-spacing: .03em; vertical-align: 2px; }
+.earlier { padding: 16px 22px 18px; border-top: 1px solid var(--line-soft); background: var(--cell-head); }
+.earlier .elabel { font: 13px var(--mono); color: var(--muted); margin: 0 0 6px; }
+.earlier p:not(.elabel) { margin: 0; color: var(--body); font-size: 15px; }
